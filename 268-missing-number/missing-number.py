@@ -1,7 +1,10 @@
+from typing import List
+
+
 class Solution:
     def missingNumber(self, nums: List[int]) -> int:
-        n=len(nums)
-        for i in range(0,n+1):
-            if i not in nums:
-                return i
-        
+        """Find the missing value in O(n) time and O(1) extra space."""
+        missing = len(nums)
+        for index, value in enumerate(nums):
+            missing ^= index ^ value
+        return missing
