@@ -1,23 +1,26 @@
-class Solution:
-    diameter = 0  # holds the maximum diameter found
+from __future__ import annotations
 
-    def calculateHeight(self, root):
-        # Base case: empty tree has height 0
-        if not root:
+
+class Solution:
+    def diameterOfBinaryTree(self, root: TreeNode | None) -> int:
+        if root is None:
             return 0
 
-        # Recursively find heights of left and right subtrees
-        leftHeight = self.calculateHeight(root.left)
-        rightHeight = self.calculateHeight(root.right)
+        diameter = 0
+        heights = {}
+        stack = [(root, False)]
+        while stack:
+            node, visited = stack.pop()
+            if not visited:
+                stack.append((node, True))
+                if node.right is not None:
+                    stack.append((node.right, False))
+                if node.left is not None:
+                    stack.append((node.left, False))
+                continue
 
-        # Update diameter: path through root uses leftHeight + rightHeight edges
-        self.diameter = max(self.diameter, leftHeight + rightHeight)
-
-        # Return the height of this subtree (in nodes)
-        return 1 + max(leftHeight, rightHeight)
-
-    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
-        # Initialize diameter and start recursion
-        self.diameter = 0
-        self.calculateHeight(root)
-        return self.diameter
+            left = heights.pop(id(node.left), 0) if node.left is not None else 0
+            right = heights.pop(id(node.right), 0) if node.right is not None else 0
+            diameter = max(diameter, left + right)
+            heights[id(node)] = 1 + max(left, right)
+        return diameter
