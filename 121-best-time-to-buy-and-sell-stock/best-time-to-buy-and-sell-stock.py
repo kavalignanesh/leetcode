@@ -1,9 +1,12 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        n=len(prices)
-        max_profit=0
-        min_price=float('inf')
-        for i in range(0,n):
-            min_price=min(min_price,prices[i])
-            max_profit=max(max_profit,prices[i]-min_price)
-        return max_profit
+    def maxProfit(self, prices: list[int]) -> int:
+        """Track the lowest purchase price seen before each sale."""
+        if not prices:
+            return 0
+
+        lowest = prices[0]
+        best = 0
+        for price in prices:
+            best = max(best, price - lowest)
+            lowest = min(lowest, price)
+        return best
