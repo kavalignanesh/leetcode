@@ -1,14 +1,18 @@
 class Solution:
-    def jump(self, nums: List[int]) -> int:
-        n=len(nums)
-        jump=0
-        left=0
-        right=0
-        while right<n-1:
-            farthest=0
-            for i in range(left,right+1):
-                farthest=max(farthest,i+nums[i])
-            left=right+1
-            right=farthest
-            jump+=1
-        return jump
+    def jump(self, nums: list[int]) -> int:
+        if len(nums) < 2:
+            return 0
+
+        jumps = 0
+        boundary = 0
+        farthest = 0
+        for index in range(len(nums) - 1):
+            farthest = max(farthest, index + nums[index])
+            if index == boundary:
+                if farthest <= boundary:
+                    raise ValueError("The final index is unreachable")
+                jumps += 1
+                boundary = farthest
+                if boundary >= len(nums) - 1:
+                    return jumps
+        return jumps
