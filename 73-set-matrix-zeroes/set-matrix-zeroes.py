@@ -1,26 +1,17 @@
 class Solution:
-    def setZeroes(self, matrix: list[list[int]]) -> None:
-        if not matrix or not matrix[0]:
-            return
+    def setZeroes(self, matrix: List[List[int]]) -> None:
+        r=len(matrix)
+        c=len(matrix[0])
+        rowtrack=[0 for _ in range(r)]
+        coltrack=[0 for _ in range(c)]
+        for i in range(r):
+            for j in range(c):
+                if matrix[i][j]==0:
+                    rowtrack[i]=-1
+                    coltrack[j]=-1
+        for i in range(r):
+            for j in range(c):
+                if rowtrack[i]==-1 or coltrack[j]==-1:
+                    matrix[i][j]=0
 
-        rows, cols = len(matrix), len(matrix[0])
-        first_row_zero = any(matrix[0][col] == 0 for col in range(cols))
-        first_col_zero = any(matrix[row][0] == 0 for row in range(rows))
-
-        for row in range(1, rows):
-            for col in range(1, cols):
-                if matrix[row][col] == 0:
-                    matrix[row][0] = 0
-                    matrix[0][col] = 0
-
-        for row in range(1, rows):
-            for col in range(1, cols):
-                if matrix[row][0] == 0 or matrix[0][col] == 0:
-                    matrix[row][col] = 0
-
-        if first_row_zero:
-            for col in range(cols):
-                matrix[0][col] = 0
-        if first_col_zero:
-            for row in range(rows):
-                matrix[row][0] = 0
+        
